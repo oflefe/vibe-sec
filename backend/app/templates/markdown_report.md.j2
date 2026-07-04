@@ -1,0 +1,54 @@
+# Vibe App Security Scanner Report
+
+Scan ID: {{ scan.id }}
+Date: {{ date }}
+Target:
+- Repository: {{ scan.submitted_github_url or scan.zip_original_filename or "N/A" }}
+- Deployed URL: {{ scan.submitted_deployed_url or "N/A" }}
+
+## Result
+
+Safe-to-ship score: {{ scan.safe_to_ship_score }}/100
+Risk level: {{ enum_value(scan.risk_level).upper() if scan.risk_level else "UNKNOWN" }}
+Verdict: {{ verdict }}
+
+> {{ disclaimer }}
+
+## Summary
+
+- Critical: {{ counts.critical }}
+- High: {{ counts.high }}
+- Medium: {{ counts.medium }}
+- Low: {{ counts.low }}
+- Info: {{ counts.info }}
+
+## Findings
+
+{% for finding in findings %}
+### {{ loop.index }}. [{{ enum_value(finding.severity).upper() }}] {{ finding.title }}
+
+Rule: `{{ finding.rule_id }}`
+Category: {{ finding.category }}
+Location: `{{ finding.file_path or "web" }}{% if finding.line_number %}:{{ finding.line_number }}{% endif %}`
+Confidence: {{ enum_value(finding.confidence) }}
+
+Evidence:
+```text
+{{ finding.evidence }}
+```
+
+Why it matters:
+{{ finding.why_it_matters }}
+
+Exact fix:
+{{ finding.exact_fix }}
+
+---
+
+{% endfor %}
+## Recommended next steps
+
+1. Fix all critical findings.
+2. Rotate any exposed credentials.
+3. Re-run the scanner.
+4. Manually review authentication, authorization, and database access paths.
