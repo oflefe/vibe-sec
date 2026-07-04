@@ -1,0 +1,15 @@
+.env
+*.pyc
+__pycache__/
+.venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+.next/
+.tmp/
+tsconfig.tsbuildinfo
+dist/
+build/
+vibe_scanner.db

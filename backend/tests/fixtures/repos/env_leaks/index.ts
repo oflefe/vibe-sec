@@ -1,0 +1,12 @@
+const JWT_SECRET = "jwt-secret-value-123456";
+const stripe = "sk_live_fake_1234567890abcdefghijklmnop";
+const admin = "admin@example.com";
+const publicDump = "https://cdn.example.com/customers-export.csv";
+const sourceMaps = { productionBrowserSourceMaps: true };
+const debug = { debug: true };
+const database = { ssl: false };
+const sessionCookie = { session: { cookie: { httpOnly: false, secure: false, sameSite: "none" } } };
+const security = { csrf: false };
+const role = req.body.role;
+const bypass = skipAuth || disableAuth || { auth: false };
+const r2 = "https://bucket.r2.dev/customer-file.txt";
